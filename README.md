@@ -1,68 +1,51 @@
-# VYRO — Stage 2: Authentication
+# VYRO
 
-A responsive VYRO starter with Supabase email/password authentication, email confirmation flow, password reset, persistent sessions, profile creation, dark/light mode and a dashboard preview.
+A monochrome personal operating system for plans, habits, and focus — built with React, Vite, and Supabase.
 
-## 1. Open the correct folder
+**Live site:** https://vyro-dev.vercel.app
 
-Extract the ZIP. In VS Code choose **File → Open Folder** and open `VYRO-Stage-2-Authentication` (the folder containing `package.json`).
+## What Vercel is
 
-## 2. Install dependencies
+Vercel is a cloud platform for deploying front-end websites and web apps. You connect a project, point it at a build command, and Vercel builds the app on every push and serves the result from a global CDN with automatic HTTPS, preview URLs for every deployment, and instant rollbacks. It is made by the team behind Next.js, but it deploys any static or server-rendered site — including plain Vite apps.
 
-Open **Terminal → New Terminal** in VS Code and run:
+## How VYRO uses Vercel
+
+VYRO is a static single-page app. Vercel runs `vite build`, which bundles the React source into plain HTML, CSS, and JavaScript in the `dist/` folder, then serves that folder from its CDN.
+
+- **Framework preset:** Vite
+- **Build command:** `npm run build` (`vite build`)
+- **Output directory:** `dist`
+- **Environment variables:** `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, added in the Vercel project settings so the built app can talk to Supabase
+- **Server code:** none — all logic runs in the browser, so no serverless functions are needed
+
+Every deployment is immutable: each one gets its own URL, and the production alias (https://vyro-dev.vercel.app) points at the current production build. Only the Supabase anon/publishable key is used client-side; the service-role key never leaves Supabase.
+
+## How this deployment was created
+
+1. The VYRO app was linked to a Vercel project called **vyro** using the Vercel CLI (`vercel link`), which stores the project IDs in `.vercel/project.json`:
+   - Project ID: `prj_oeyYq6hxy6zO8VSjfwkTAwcDFL12`
+   - Team/org ID: `team_CDCuoe69Toa0Tgii8YdDHnnm`
+2. Vercel was set to the Vite preset with `dist` as its output, so it builds and serves the compiled site.
+3. `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` were added as environment variables in the Vercel dashboard (these are injected at build time).
+4. A production deployment was created (`vercel --prod`), which produced the live URL above. `.vercel/` and `.env` are git-ignored, so project links and secrets are never committed.
+
+## Run locally
 
 ```bash
 npm install
 ```
 
-## 3. Add your Supabase credentials
-
-1. In the project root, make a copy of `.env.example`.
-2. Rename the copy to `.env` (not `.env.txt`).
-3. In Supabase, copy your **Project URL** and **Publishable key** (or legacy `anon` key).
-4. Paste them into `.env`:
+Create a `.env` file next to `package.json`:
 
 ```env
 VITE_SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
 VITE_SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_OR_ANON_KEY
 ```
 
-Never put your `service_role` or secret key in a Vite/browser app. Do not share your `.env` file publicly.
-
-## 4. Run the Stage 2 SQL
-
-Your earlier Stage 1 schema may already have created `profiles`. Now open `supabase/stage-2-auth.sql`, copy all its contents, then in Supabase open **SQL Editor → New query**, paste and click **Run**. This adds the profile creation trigger and the profile access policies needed by Stage 2. It is safe to re-run.
-
-## 5. Check email confirmation
-
-In Supabase open **Authentication → Sign In / Providers → Email** and keep **Confirm email** enabled. In **Authentication → URL Configuration**, set your Site URL to your local development URL while testing:
-
-`http://localhost:5173`
-
-If you later deploy VYRO, add the deployed domain to the allowed Redirect URLs and update the Site URL as appropriate.
-
-## 6. Start VYRO
+Then run the app and the database setup SQL in `supabase/`:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL Vite prints (normally `http://localhost:5173`).
-
-## What works in this stage
-
-- Sign up with name, email and password
-- Email confirmation message flow
-- Sign in and persistent Supabase session
-- Forgot-password email
-- Sign out
-- Per-user profile row created by a database trigger
-- Responsive dark/light interface
-
-The dashboard's sample tasks are still local demo data. Cloud task syncing, password recovery callback screens, and the other VYRO modules are later stages. A green “Connected” label indicates an authenticated session, not task sync.
-
-## Troubleshooting
-
-- **Supabase not configured:** confirm `.env` is in the same folder as `package.json`; restart `npm run dev` after editing it.
-- **Email not arriving:** check spam and Supabase Authentication email settings. Hosted Supabase projects may have email delivery limits until custom SMTP is configured.
-- **Invalid login credentials:** confirm the email address and password, and verify the email if confirmation is enabled.
-- **Profile table error:** run `supabase/stage-2-auth.sql` in the correct Supabase project.
+`npm run dev` serves the app at http://localhost:5173. Never put the Supabase `service_role` key in a Vite/browser app, and never commit your `.env` file.
