@@ -854,37 +854,6 @@ code { font-family: var(--font-mono); font-size: 10px; background: var(--surface
 }
 .sidebar-top { padding: 0 8px; }
 
-.workspace {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  height: 52px;
-  margin-top: 24px;
-  padding: 0 10px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--bg);
-  text-align: left;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-.workspace:hover { border-color: var(--line-strong); transform: translateY(-1px); }
-.ws-avatar {
-  width: 28px;
-  height: 28px;
-  flex: none;
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  background: var(--surface-2);
-  font: 700 10.5px var(--font-display);
-  display: grid;
-  place-items: center;
-}
-.ws-meta { flex: 1; min-width: 0; }
-.ws-meta b { display: block; font-size: 11px; font-weight: 600; }
-.ws-meta small { display: block; font-size: 9px; color: var(--text-3); margin-top: 1px; }
-.workspace > .icon { color: var(--text-3); }
-
 .nav-label {
   margin: 26px 10px 10px;
   font: 600 8.5px var(--font-mono);
@@ -1817,9 +1786,6 @@ code { font-family: var(--font-mono); font-size: 10px; background: var(--surface
 :root[data-theme="light"] .sidebar {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(247, 247, 249, 0.95));
 }
-
-.workspace { cursor: default; }
-.workspace:hover { border-color: var(--line); transform: none; }
 
 .panel,
 .stat,
@@ -2759,10 +2725,6 @@ code { font-size: 11.5px; }
 
 /* sidebar */
 .sidebar { width: 272px; flex-basis: 272px; }
-.workspace { height: 58px; gap: 11px; padding: 0 12px; }
-.ws-avatar { width: 32px; height: 32px; font-size: 12px; }
-.ws-meta b { font-size: 12.5px; }
-.ws-meta small { font-size: 10.5px; }
 .nav-label { font-size: 10.5px; letter-spacing: 0.14em; }
 .nav { gap: 4px; }
 .nav-item { height: 45px; gap: 12px; font-size: 14px; padding: 0 12px; }
@@ -2973,8 +2935,6 @@ code { font-size: 11.5px; }
 
 .nav-label { font-family: var(--font-poppins); }
 .nav-item { font-family: var(--font-poppins); font-weight: 500; letter-spacing: 0.005em; }
-.workspace .ws-meta b,
-.workspace .ws-meta small,
 .streak-card b,
 .streak-card small,
 .user-meta b,

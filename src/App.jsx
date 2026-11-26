@@ -2681,11 +2681,6 @@ function Workspace({ session, theme, onToggleTheme, notify, onSignOut, syncEnabl
       <aside className="sidebar">
         <div className="sidebar-top"><Brand /></div>
 
-        <div className="workspace">
-          <span className="ws-avatar"><Icon name="layers" size={13} /></span>
-          <span className="ws-meta"><b>Personal</b><small>Private workspace</small></span>
-        </div>
-
         <div className="nav-label">WORKSPACE</div>
         <nav className="nav">
           {NAV.map((item) => (
